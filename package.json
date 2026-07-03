@@ -1,0 +1,24 @@
+{
+  "name": "linked-role-app",
+  "version": "2.0.0",
+  "description": "Discord Linked Roles (Role Connections) implementation in Node.js",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "register-metadata": "node -e \"require('./linkedRoles').registerMetadata()\""
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "discord.js": "^14.15.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "node-fetch": "^2.7.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

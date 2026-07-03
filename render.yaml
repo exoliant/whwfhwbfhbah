@@ -1,0 +1,33 @@
+# render.yaml
+# Render auto-reads this file and configures the service for you.
+# You still need to add the secret environment variables manually
+# in the Render dashboard (anything marked sync: false below).
+
+services:
+  - type: web
+    name: linked-role-app
+    runtime: node
+    buildCommand: npm install
+    startCommand: node index.js
+    plan: free
+
+    envVars:
+      # Set these in the Render dashboard → Environment
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_REDIRECT_URI
+        sync: false
+      - key: COOKIE_SECRET
+        sync: false
+      - key: PREFIX
+        value: "!"
+      # PUBLIC_URL is set automatically by Render using your service URL
+      - key: PUBLIC_URL
+        fromService:
+          type: web
+          name: linked-role-app
+          property: host
